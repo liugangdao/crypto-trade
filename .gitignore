@@ -1,0 +1,6 @@
+__pycache__
+backtest_results
+data
+live_results
+models
+lstm_models

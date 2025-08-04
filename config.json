@@ -1,0 +1,45 @@
+{
+  "data": {
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "BNBUSDT"
+    ],
+    "intervals": [
+      "1h",
+      "4h"
+    ],
+    "days_back": 90,
+    "data_dir": "data"
+  },
+  "proxy": {
+    "enabled": true,
+    "http": "http://127.0.0.1:20171",
+    "https": "http://127.0.0.1:20171"
+  },
+  "model": {
+    "type": "lstm",
+    "threshold": 0.002,
+    "periods_ahead": 30,
+    "test_size": 0.2,
+    "model_dir": "models",
+    "lstm": {
+      "sequence_length": 100,
+      "epochs": 50,
+      "batch_size": 32,
+      "learning_rate": 0.0001,
+      "model_dir": "lstm_models"
+    }
+  },
+  "backtest": {
+    "initial_capital": 10000,
+    "transaction_cost": 0.001,
+    "results_dir": "backtest_results"
+  },
+  "live_trading": {
+    "initial_capital": 10000,
+    "position_size": 0.95,
+    "check_interval": 60,
+    "results_dir": "live_results"
+  }
+}
