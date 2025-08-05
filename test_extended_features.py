@@ -189,7 +189,7 @@ def test_lstm_with_extended_features():
         
         # 准备特征
         print("准备特征数据...")
-        features = lstm_model.prepare_features(df_with_indicators, normalize=True)
+        features = lstm_model.prepare_features(df_with_indicators)
         
         print(f"✅ 特征准备成功!")
         print(f"特征维度: {features.shape[1]}")

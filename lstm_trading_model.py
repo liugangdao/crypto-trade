@@ -180,8 +180,8 @@ class  LSTMTradingModel:
         
         # 准备特征和标签
         print("准备特征数据...")
-        X_features = self.prepare_features(df_with_indicators, normalize=True)
-        y_labels = self.create_labels(df_with_indicators, periods_ahead=1, threshold=threshold, auto_balance=True)
+        X_features = self.prepare_features(df_with_indicators)
+        y_labels = self.create_labels(df_with_indicators, periods_ahead=1, threshold=threshold)
         
         # 删除包含NaN的行
         valid_idx = ~(X_features.isnull().any(axis=1) | pd.isna(y_labels))
@@ -426,7 +426,7 @@ class  LSTMTradingModel:
         df_with_indicators = TechnicalIndicators.calculate_indicators(df)
         
         # 准备特征（使用相同的归一化流程）
-        X_features = self.prepare_features(df_with_indicators, normalize=True)
+        X_features = self.prepare_features(df_with_indicators)
         
         # 删除包含NaN的行
         valid_idx = ~X_features.isnull().any(axis=1)

@@ -19,7 +19,7 @@
   },
   "model": {
     "type": "lstm",
-    "threshold": 0.002,
+    "threshold": 0.001,
     "periods_ahead": 30,
     "test_size": 0.2,
     "model_dir": "models",
